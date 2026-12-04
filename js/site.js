@@ -220,7 +220,9 @@
             if (simModal?.classList.contains('open')) closeSimulation();
             if (archModal?.classList.contains('open')) closeArchModal();
             if (window.AimOs?.isOpen) window.AimOs.shutdown();
-            window.print();
+            // печать с небольшой задержкой: окно печати блокирует страницу,
+            // и Plerdy должен успеть отправить клик (событие 1207000004)
+            setTimeout(() => window.print(), 150);
         });
     }
 
