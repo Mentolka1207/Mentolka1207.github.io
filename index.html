@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="cyan">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SPEC // Mentolka1207 [&#x41C;&#x430;&#x43A;&#x441;&#x438;&#x43C;]</title>
+
+    <!-- Мгновенная загрузка сохраненной темы и языка без мерцания (FOUC) -->
+    <script>
+        (function () {
+            let savedTheme = null;
+            let savedLang = null;
+            try {
+                savedTheme = localStorage.getItem('datasheet_theme');
+                savedLang = localStorage.getItem('datasheet_lang');
+            } catch (_) { /* storage unavailable */ }
+            const theme = ['cyan', 'amber', 'gnome'].includes(savedTheme) ? savedTheme : 'cyan';
+            const normalizedLang = savedLang === 'ua' ? 'uk' : savedLang;
+            const lang = ['ru', 'uk', 'en'].includes(normalizedLang) ? normalizedLang : 'ru';
+            document.documentElement.setAttribute('data-theme', theme);
+            document.documentElement.setAttribute('data-lang', lang);
+            document.documentElement.lang = lang;
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Space+Grotesk:wght@600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <link rel="preload" as="image" href="/avatar.png" fetchpriority="high" />
+    <link rel="stylesheet" href="/css/themes.css?v=rHasgBbgciL_zvpIeaMg8sJx1sc-1fudAEXSIKoalt0" />
+    <link rel="stylesheet" href="/css/layout.css?v=2Xj8RtrQklFtT0oGgHT1pCZM7AS7RpRc1Q_ynAeB3QE" />
+    <link rel="stylesheet" href="/css/sections.css?v=dvWAQ0Unco3495xjHQf8t80ysTx0e3D6e1svhz1hHaQ" />
+    <link rel="stylesheet" href="/css/interactive.css?v=AqdphxUWZcAGY-e0gjOsOrStfxeYCi9A_6x-1LWjMLQ" />
+    <link rel="stylesheet" href="/css/aimos-desktop.css?v=A1wiDV5VwX5hzMQJ-BJkjcfyKckAGz3vroqF28yScfY" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="/css/aimos-desktop.css?v=A1wiDV5VwX5hzMQJ-BJkjcfyKckAGz3vroqF28yScfY" /></noscript>
+
+    <!-- BEGIN PLERDY CODE -->
+    <script data-plerdy_code='1'>
+    (function(w,d){
+      if(w.__plerdyCode)return;
+      w.__plerdyCode=1;
+      w._protocol=w.location.protocol=="https:"?"https://":"http://";
+      w._site_hash_code="77402cceba4c1045905d58a9cccee499";
+      w._suid=83348;
+      var s=d.createElement("script");
+      s.async=true;
+      s.referrerPolicy="strict-origin-when-cross-origin";
+      s.src="https://a.plerdy.com/public/js/click/main.js?v="+Math.random();
+      d.head.appendChild(s);
+    })(window,document);
+    </script>
+    <!-- END PLERDY CODE -->
+</head>
+<body>
+    <!-- Фоновые световые сферы для эффекта Glassmorphism -->
+    <div class="ambient-canvas" aria-hidden="true">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+        <div class="blueprint-grid"></div>
+    </div>
+
+    <main role="main">
+        
+<div class="datasheet-wrapper">
+    <!-- Верхняя системная шина (HUD Header) -->
+    <nav class="sys-topbar glass-panel">
+        <div class="sys-id">
+            <span class="led-indicator"></span>
+            <span>SYS_ID: <strong>MENTOLKA1207</strong></span>
+            <span class="sys-divider">//</span>
+            <span class="sys-arch">ARCH: x86_64_LINUX</span>
+        </div>
+
+        <div class="topbar-controls">
+            <div class="sys-nav-links">
+                <a href="#spec" data-i18n="nav.spec">О себе</a>
+                <a href="#modules" data-i18n="nav.modules">Проекты</a>
+                <a href="#matrix" data-i18n="nav.matrix">Стек</a>
+                <a href="#telemetry" data-i18n="nav.telemetry">Активность</a>
+                <a href="#io" data-i18n="nav.io">Связь</a>
+            </div>
+
+            <!-- Переключатель цветовых режимов -->
+            <div class="theme-switch-bus" role="group" aria-label="Выбор цветовой схемы">
+                <span class="bus-prefix">CRT_MODE:</span>
+                <button type="button" class="theme-dip" data-set-theme="cyan" title="Cyan Blueprint">
+                    CYAN
+                </button>
+                <button type="button" class="theme-dip" data-set-theme="amber" title="Amber Phosphor">
+                    AMBER
+                </button>
+                <button type="button" class="theme-dip" data-set-theme="gnome" title="GNOME 50 Glass">
+                    GNOME
+                </button>
+            </div>
+
+            <!-- Переключатель языка (RU / UA / EN) -->
+            <div class="theme-switch-bus" role="group" aria-label="Выбор языка / Мова / Language">
+                <span class="bus-prefix">LANG:</span>
+                <button type="button" class="theme-dip" data-set-lang="ru" title="Русский">
+                    RU
+                </button>
+                <button type="button" class="theme-dip" data-set-lang="uk" title="Українська">
+                    UA
+                </button>
+                <button type="button" class="theme-dip" data-set-lang="en" title="English">
+                    EN
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- [0x0000] HERO / CORE IDENTITY -->
+    <header class="glass-module hero-datasheet">
+        <div class="module-bar">
+            <span class="mem-addr">0x0000 // CORE_IDENTITY_REGISTER</span>
+            <span class="module-flag">REV 1.0.4 // GLASS_PCB</span>
+        </div>
+
+        <div class="hero-grid">
+            <div class="avatar-cell">
+                <div class="reticle-frame">
+                    <img src="/avatar.png" alt="&#x41C;&#x430;&#x43A;&#x441;&#x438;&#x43C;" width="148" height="148" fetchpriority="high" decoding="async" class="avatar-blueprint" />
+                    <span class="corner-tick tl"></span>
+                    <span class="corner-tick tr"></span>
+                    <span class="corner-tick bl"></span>
+                    <span class="corner-tick br"></span>
+                </div>
+                <div class="unit-code">UNIT: @Mentolka1207</div>
+            </div>
+
+            <div class="identity-cell">
+                <div class="status-pill">
+                    <span class="pulse-dot"></span> KERNEL_STATE: ACTIVE &amp; COMPILING
+                </div>
+                <h1 class="datasheet-title" data-i18n="hero.title">Привет, я &#x41C;&#x430;&#x43A;&#x441;&#x438;&#x43C;</h1>
+                <p class="datasheet-tagline" data-i18n="hero.tagline">Linux &#xB7; &#x421;&#x438;&#x441;&#x442;&#x435;&#x43C;&#x43D;&#x43E;&#x435; &#x43F;&#x440;&#x43E;&#x433;&#x440;&#x430;&#x43C;&#x43C;&#x438;&#x440;&#x43E;&#x432;&#x430;&#x43D;&#x438;&#x435; &#xB7; AI &#xB7; &#x413;&#x435;&#x439;&#x43C;&#x434;&#x435;&#x432;</p>
+
+                <div class="action-bus">
+                    <button type="button" class="cyber-btn btn-launch" data-aimos-boot>[&#9654; BOOT AI_M_OS]</button>
+                    <button type="button" class="cyber-btn btn-glass" id="export-pdf-btn" data-i18n="hero.exportPdf">[&#11015; EXPORT_SPEC.PDF]</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- [0x0100] О СЕБЕ / SYSTEM SPECIFICATIONS -->
+    <section id="spec" class="glass-module">
+        <div class="module-bar">
+            <span class="mem-addr">0x0100 // ARCHITECTURE_OVERVIEW</span>
+            <span class="module-flag">SUBSYSTEM: BIO_AND_FOCUS</span>
+        </div>
+
+        <h2 class="section-heading" data-i18n="spec.heading">О себе</h2>
+        <p class="blueprint-prose" data-i18n="spec.bio">&#x421;&#x43E;&#x437;&#x434;&#x430;&#x44E; &#x441;&#x43E;&#x431;&#x441;&#x442;&#x432;&#x435;&#x43D;&#x43D;&#x44B;&#x435; &#x41E;&#x421;, &#x434;&#x438;&#x441;&#x442;&#x440;&#x438;&#x431;&#x443;&#x442;&#x438;&#x432;&#x44B; Linux &#x438; &#x434;&#x435;&#x441;&#x43A;&#x442;&#x43E;&#x43F;&#x43D;&#x44B;&#x435; &#x43E;&#x43A;&#x440;&#x443;&#x436;&#x435;&#x43D;&#x438;&#x44F;, &#x44D;&#x43A;&#x441;&#x43F;&#x435;&#x440;&#x438;&#x43C;&#x435;&#x43D;&#x442;&#x438;&#x440;&#x443;&#x44E; &#x441; AI &#x43D;&#x430; &#x443;&#x440;&#x43E;&#x432;&#x43D;&#x435; &#x44F;&#x434;&#x440;&#x430; &#x438; &#x441; &#x43B;&#x43E;&#x43A;&#x430;&#x43B;&#x44C;&#x43D;&#x44B;&#x43C;&#x438; LLM. &#x422;&#x430;&#x43A;&#x436;&#x435; &#x43F;&#x438;&#x448;&#x443; &#x431;&#x440;&#x430;&#x443;&#x437;&#x435;&#x440;&#x43D;&#x44B;&#x435; 3D-&#x438;&#x433;&#x440;&#x44B;.</p>
+    </section>
+
+    <!-- [0x0200] ПРОЕКТЫ / EXECUTABLE MODULES -->
+    <section id="modules" class="glass-module">
+        <div class="module-bar">
+            <span class="mem-addr">0x0200 // EXECUTABLE_MODULES</span>
+            <span class="module-flag flag-live">STREAM: GITHUB_REST_API_V3 [ONLINE]</span>
+        </div>
+
+        <h2 class="section-heading" data-i18n="modules.heading">Проекты</h2>
+
+        <div class="modules-grid">
+                <article class="project-glass-card card-featured"
+                         data-proj-hex="0x0201"
+                         data-proj-title="AI_M_OS"
+                         data-proj-url="https://github.com/Mentolka1207/AI_M_OS"
+                         data-proj-demo=""
+                         data-proj-arch="ai_m_os"
+                         data-proj-stars="0"
+                         data-proj-stack="C, Python, Go, C#, GNOME"
+                         data-proj-desc="AI-powered OS &#x43D;&#x430; &#x431;&#x430;&#x437;&#x435; Arch Linux. &#x421;&#x43E;&#x431;&#x441;&#x442;&#x432;&#x435;&#x43D;&#x43D;&#x44B;&#x439; &#x43F;&#x43B;&#x430;&#x43D;&#x438;&#x440;&#x43E;&#x432;&#x449;&#x438;&#x43A; &#x432; &#x44F;&#x434;&#x440;&#x435;, GNOME 50 &#x2B; glassmorphism, D-Bus, Go-&#x434;&#x435;&#x43C;&#x43E;&#x43D;&#x44B;, C# &#x43C;&#x43E;&#x43D;&#x438;&#x442;&#x43E;&#x440;.">
+                    <div class="card-top-meta">
+                        <span class="card-hex">0x0201</span>
+                            <span class="irq-badge">PRIORITY_IRQ // FEATURED</span>
+                    </div>
+
+                    <div class="card-main-header">
+                        <h3>AI_M_OS</h3>
+                        <div class="card-links-group">
+                                <button type="button"
+                                        class="btn-arch"
+                                        data-arch-open="ai_m_os"
+                                        data-i18n="arch.cardBtn">
+                                    [SPEC // ARCH]
+                                </button>
+                                <button type="button"
+                                        class="btn-sim"
+                                        data-aimos-boot
+                                        data-aimos-repo="https://github.com/Mentolka1207/AI_M_OS">
+                                    [&#9654; BOOT_OS]
+                                </button>
+                            <a href="https://github.com/Mentolka1207/AI_M_OS" target="_blank" rel="noopener noreferrer" class="source-link">
+                                [SOURCE &nearr;]
+                            </a>
+                        </div>
+                    </div>
+                    <p class="card-desc">AI-powered OS &#x43D;&#x430; &#x431;&#x430;&#x437;&#x435; Arch Linux. &#x421;&#x43E;&#x431;&#x441;&#x442;&#x432;&#x435;&#x43D;&#x43D;&#x44B;&#x439; &#x43F;&#x43B;&#x430;&#x43D;&#x438;&#x440;&#x43E;&#x432;&#x449;&#x438;&#x43A; &#x432; &#x44F;&#x434;&#x440;&#x435;, GNOME 50 &#x2B; glassmorphism, D-Bus, Go-&#x434;&#x435;&#x43C;&#x43E;&#x43D;&#x44B;, C# &#x43C;&#x43E;&#x43D;&#x438;&#x442;&#x43E;&#x440;.</p>
+
+                    <div class="card-footer-bus">
+                        <div class="stack-bus">
+                            <span class="bus-label">DEPS:</span>
+                            <code>C, Python, Go, C#, GNOME</code>
+                        </div>
+
+                        <div class="telemetry-mini">
+                            <span title="Stars">★ 0</span>
+                                <span title="Forks">⑂ 1</span>
+                                <span class="sync-date">SYNC: 2026-07-18</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="project-glass-card card-featured"
+                         data-proj-hex="0x0202"
+                         data-proj-title="MLS (Mentolka Linux System)"
+                         data-proj-url="https://github.com/Mentolka1207/MLS"
+                         data-proj-demo=""
+                         data-proj-arch="mls"
+                         data-proj-stars="0"
+                         data-proj-stack="Shell, artools, XFCE"
+                         data-proj-desc="&#x41C;&#x438;&#x43D;&#x438;&#x43C;&#x430;&#x43B;&#x438;&#x441;&#x442;&#x438;&#x447;&#x43D;&#x44B;&#x439; &#x434;&#x438;&#x441;&#x442;&#x440;&#x438;&#x431;&#x443;&#x442;&#x438;&#x432; &#x43D;&#x430; Artix (runit &#x2B; XFCE &#x2B; Flatpak &#x2B; Calamares).">
+                    <div class="card-top-meta">
+                        <span class="card-hex">0x0202</span>
+                            <span class="irq-badge">PRIORITY_IRQ // FEATURED</span>
+                    </div>
+
+                    <div class="card-main-header">
+                        <h3>MLS (Mentolka Linux System)</h3>
+                        <div class="card-links-group">
+                                <button type="button"
+                                        class="btn-arch"
+                                        data-arch-open="mls"
+                                        data-i18n="arch.cardBtn">
+                                    [SPEC // ARCH]
+                                </button>
+                            <a href="https://github.com/Mentolka1207/MLS" target="_blank" rel="noopener noreferrer" class="source-link">
+                                [SOURCE &nearr;]
+                            </a>
+                        </div>
+                    </div>
+                    <p class="card-desc">&#x41C;&#x438;&#x43D;&#x438;&#x43C;&#x430;&#x43B;&#x438;&#x441;&#x442;&#x438;&#x447;&#x43D;&#x44B;&#x439; &#x434;&#x438;&#x441;&#x442;&#x440;&#x438;&#x431;&#x443;&#x442;&#x438;&#x432; &#x43D;&#x430; Artix (runit &#x2B; XFCE &#x2B; Flatpak &#x2B; Calamares).</p>
+
+                    <div class="card-footer-bus">
+                        <div class="stack-bus">
+                            <span class="bus-label">DEPS:</span>
+                            <code>Shell, artools, XFCE</code>
+                        </div>
+
+                        <div class="telemetry-mini">
+                            <span title="Stars">★ 0</span>
+                                <span class="sync-date">SYNC: 2026-07-01</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="project-glass-card card-featured"
+                         data-proj-hex="0x0203"
+                         data-proj-title="my-web-rts"
+                         data-proj-url="https://github.com/Mentolka1207/my-web-rts"
+                         data-proj-demo="https://mentolka1207.github.io/my-web-rts/"
+                         data-proj-arch="my-web-rts"
+                         data-proj-stars="0"
+                         data-proj-stack="Three.js, WebGL, HTML/JS"
+                         data-proj-desc="&#x411;&#x440;&#x430;&#x443;&#x437;&#x435;&#x440;&#x43D;&#x430;&#x44F; 3D RTS &#x441; &#x43F;&#x43E;&#x438;&#x441;&#x43A;&#x43E;&#x43C; &#x43F;&#x443;&#x442;&#x438; &#x43D;&#x430; &#x431;&#x430;&#x437;&#x435; Flow Fields &#x438; A*, &#x444;&#x43E;&#x440;&#x43C;&#x430;&#x446;&#x438;&#x44F;&#x43C;&#x438; &#x43E;&#x442;&#x440;&#x44F;&#x434;&#x43E;&#x432;, FSM-&#x418;&#x418; &#x438; &#x432;&#x44B;&#x436;&#x438;&#x432;&#x430;&#x43D;&#x438;&#x435;&#x43C; &#x43F;&#x440;&#x43E;&#x442;&#x438;&#x432; &#x432;&#x43E;&#x43B;&#x43D;.">
+                    <div class="card-top-meta">
+                        <span class="card-hex">0x0203</span>
+                            <span class="irq-badge">PRIORITY_IRQ // FEATURED</span>
+                    </div>
+
+                    <div class="card-main-header">
+                        <h3>my-web-rts</h3>
+                        <div class="card-links-group">
+                                <button type="button"
+                                        class="btn-arch"
+                                        data-arch-open="my-web-rts"
+                                        data-i18n="arch.cardBtn">
+                                    [SPEC // ARCH]
+                                </button>
+                                <button type="button"
+                                        class="btn-sim"
+                                        data-sim-url="https://mentolka1207.github.io/my-web-rts/"
+                                        data-sim-title="my-web-rts">
+                                    [&#9654; RUN_SIM]
+                                </button>
+                            <a href="https://github.com/Mentolka1207/my-web-rts" target="_blank" rel="noopener noreferrer" class="source-link">
+                                [SOURCE &nearr;]
+                            </a>
+                        </div>
+                    </div>
+                    <p class="card-desc">&#x411;&#x440;&#x430;&#x443;&#x437;&#x435;&#x440;&#x43D;&#x430;&#x44F; 3D RTS &#x441; &#x43F;&#x43E;&#x438;&#x441;&#x43A;&#x43E;&#x43C; &#x43F;&#x443;&#x442;&#x438; &#x43D;&#x430; &#x431;&#x430;&#x437;&#x435; Flow Fields &#x438; A*, &#x444;&#x43E;&#x440;&#x43C;&#x430;&#x446;&#x438;&#x44F;&#x43C;&#x438; &#x43E;&#x442;&#x440;&#x44F;&#x434;&#x43E;&#x432;, FSM-&#x418;&#x418; &#x438; &#x432;&#x44B;&#x436;&#x438;&#x432;&#x430;&#x43D;&#x438;&#x435;&#x43C; &#x43F;&#x440;&#x43E;&#x442;&#x438;&#x432; &#x432;&#x43E;&#x43B;&#x43D;.</p>
+
+                    <div class="card-footer-bus">
+                        <div class="stack-bus">
+                            <span class="bus-label">DEPS:</span>
+                            <code>Three.js, WebGL, HTML/JS</code>
+                        </div>
+
+                        <div class="telemetry-mini">
+                            <span title="Stars">★ 0</span>
+                                <span class="sync-date">SYNC: 2026-11-30</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="project-glass-card "
+                         data-proj-hex="0x0204"
+                         data-proj-title="fitness-tracker-vue"
+                         data-proj-url="https://github.com/Mentolka1207/fitness-tracker-vue"
+                         data-proj-demo=""
+                         data-proj-arch=""
+                         data-proj-stars="0"
+                         data-proj-stack="JavaScript"
+                         data-proj-desc="&#x424;&#x456;&#x442;&#x43D;&#x435;&#x441;-&#x442;&#x440;&#x435;&#x43A;&#x435;&#x440; &#x43D;&#x430; Vue 3 &#x2B; Pinia &#x2014; &#x41B;&#x420; &#x2116; 3&#x2013;4, &#x41E;&#x41D;&#x423;">
+                    <div class="card-top-meta">
+                        <span class="card-hex">0x0204</span>
+                            <span class="std-badge">PUBLIC_REPO</span>
+                    </div>
+
+                    <div class="card-main-header">
+                        <h3>fitness-tracker-vue</h3>
+                        <div class="card-links-group">
+                            <a href="https://github.com/Mentolka1207/fitness-tracker-vue" target="_blank" rel="noopener noreferrer" class="source-link">
+                                [SOURCE &nearr;]
+                            </a>
+                        </div>
+                    </div>
+                    <p class="card-desc">&#x424;&#x456;&#x442;&#x43D;&#x435;&#x441;-&#x442;&#x440;&#x435;&#x43A;&#x435;&#x440; &#x43D;&#x430; Vue 3 &#x2B; Pinia &#x2014; &#x41B;&#x420; &#x2116; 3&#x2013;4, &#x41E;&#x41D;&#x423;</p>
+
+                    <div class="card-footer-bus">
+                        <div class="stack-bus">
+                            <span class="bus-label">DEPS:</span>
+                            <code>JavaScript</code>
+                        </div>
+
+                        <div class="telemetry-mini">
+                            <span title="Stars">★ 0</span>
+                                <span class="sync-date">SYNC: 2026-11-18</span>
+                        </div>
+                    </div>
+                </article>
+        </div>
+    </section>
+
+    <!-- [0x0300] ТЕХНОЛОГИИ / HARDWARE & SOFTWARE MATRIX -->
+    <section id="matrix" class="glass-module">
+        <div class="module-bar">
+            <span class="mem-addr">0x0300 // TECH_STACK_MATRIX</span>
+            <span class="module-flag">TOOLCHAIN_AND_KERNELS</span>
+        </div>
+
+        <h2 class="section-heading" data-i18n="matrix.heading">Стек</h2>
+
+        <div class="matrix-grid">
+                <div class="matrix-cell">
+                    <div class="cell-header">
+                        <span class="cell-id">BANK_01</span>
+                        <h3 data-i18n="matrix.bank1">&#x42F;&#x437;&#x44B;&#x43A;&#x438; &#x43F;&#x440;&#x43E;&#x433;&#x440;&#x430;&#x43C;&#x43C;&#x438;&#x440;&#x43E;&#x432;&#x430;&#x43D;&#x438;&#x44F;</h3>
+                    </div>
+                    <div class="chip-container">
+                            <span class="ic-chip">C</span>
+                            <span class="ic-chip">C&#x2B;&#x2B;</span>
+                            <span class="ic-chip">C#</span>
+                            <span class="ic-chip">Python</span>
+                            <span class="ic-chip">Go</span>
+                            <span class="ic-chip">JavaScript</span>
+                            <span class="ic-chip">Shell</span>
+                    </div>
+                </div>
+                <div class="matrix-cell">
+                    <div class="cell-header">
+                        <span class="cell-id">BANK_02</span>
+                        <h3 data-i18n="matrix.bank2">&#x421;&#x438;&#x441;&#x442;&#x435;&#x43C;&#x44B; &#x438; &#x438;&#x43D;&#x441;&#x442;&#x440;&#x443;&#x43C;&#x435;&#x43D;&#x442;&#x44B;</h3>
+                    </div>
+                    <div class="chip-container">
+                            <span class="ic-chip">Linux</span>
+                            <span class="ic-chip">Arch</span>
+                            <span class="ic-chip">Artix</span>
+                            <span class="ic-chip">runit</span>
+                            <span class="ic-chip">systemd</span>
+                            <span class="ic-chip">GNOME</span>
+                            <span class="ic-chip">XFCE</span>
+                            <span class="ic-chip">DKMS</span>
+                            <span class="ic-chip">D-Bus</span>
+                            <span class="ic-chip">PostgreSQL</span>
+                    </div>
+                </div>
+                <div class="matrix-cell">
+                    <div class="cell-header">
+                        <span class="cell-id">BANK_03</span>
+                        <h3 data-i18n="matrix.bank3">&#x424;&#x440;&#x435;&#x439;&#x43C;&#x432;&#x43E;&#x440;&#x43A;&#x438;, &#x413;&#x435;&#x439;&#x43C;&#x434;&#x435;&#x432; &#x438; AI</h3>
+                    </div>
+                    <div class="chip-container">
+                            <span class="ic-chip">.NET</span>
+                            <span class="ic-chip">Avalonia UI</span>
+                            <span class="ic-chip">GTK4</span>
+                            <span class="ic-chip">Three.js</span>
+                            <span class="ic-chip">WebGL</span>
+                            <span class="ic-chip">Flow Fields</span>
+                            <span class="ic-chip">FSM</span>
+                            <span class="ic-chip">Ollama</span>
+                    </div>
+                </div>
+        </div>
+    </section>
+
+    <!-- [0x0400] CONTRIBUTION SNAKE / TELEMETRY GRAPH -->
+    <section id="telemetry" class="glass-module">
+        <div class="module-bar">
+            <span class="mem-addr">0x0400 // COMMIT_TELEMETRY_MATRIX</span>
+            <span class="module-flag">CRON_JOB: ACTIVE</span>
+        </div>
+
+        <h2 class="section-heading" data-i18n="telemetry.heading">Активность</h2>
+        <div class="snake-glass-frame">
+            <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Mentolka1207/Mentolka1207/output/github-contribution-grid-snake-dark.svg" />
+                <img alt="github-snake" loading="lazy" decoding="async" src="https://raw.githubusercontent.com/Mentolka1207/Mentolka1207/output/github-contribution-grid-snake-dark.svg" class="snake-svg" />
+            </picture>
+        </div>
+    </section>
+
+    <!-- [0x0500] СВЯЗЬ / I/O INTERFACES -->
+    <footer id="io" class="glass-module io-footer">
+        <div class="module-bar">
+            <span class="mem-addr">0x0500 // EXTERNAL_IO_PORTS</span>
+            <span class="module-flag">PARITY: NONE // BAUD: 115200</span>
+        </div>
+
+        <h2 class="section-heading" data-i18n="io.heading">Связь</h2>
+
+        <div class="io-ports-grid">
+                <a href="https://github.com/Mentolka1207" target="_blank" rel="noopener noreferrer" class="io-port-card" data-io-platform="github">
+                    <span class="port-protocol">PORT // GITHUB</span>
+                    <strong class="port-handle">Mentolka1207 &nearr;</strong>
+                </a>
+                <a href="https://t.me/mentolka_m" target="_blank" rel="noopener noreferrer" class="io-port-card" data-io-platform="telegram">
+                    <span class="port-protocol">PORT // TELEGRAM</span>
+                    <strong class="port-handle">@mentolka_m &nearr;</strong>
+                </a>
+                <a href="https://www.instagram.com/mentolka_2018" target="_blank" rel="noopener noreferrer" class="io-port-card" data-io-platform="instagram">
+                    <span class="port-protocol">PORT // INSTAGRAM</span>
+                    <strong class="port-handle">mentolka_2018 &nearr;</strong>
+                </a>
+        </div>
+
+        <div class="rom-quote">
+            <span class="rom-label">ROM_CHECKSUM_QUOTE:</span>
+            <i data-i18n="io.quote">«&#x421;&#x43D;&#x430;&#x447;&#x430;&#x43B;&#x430; &#x441;&#x434;&#x435;&#x43B;&#x430;&#x439;, &#x43F;&#x43E;&#x442;&#x43E;&#x43C; &#x43E;&#x43F;&#x442;&#x438;&#x43C;&#x438;&#x437;&#x438;&#x440;&#x443;&#x439;»</i>
+        </div>
+    </footer>
+</div>
+
+<!-- Модальное окно симуляции -->
+<div class="sim-modal-backdrop" id="sim-modal" role="dialog" aria-modal="true" aria-labelledby="sim-modal-title" aria-hidden="true">
+    <div class="sim-modal-window">
+        <div class="module-bar sim-modal-bar">
+            <span class="mem-addr" id="sim-modal-title">0x0203 // VIEWPORT_SIMULATION</span>
+            <div class="sim-modal-actions">
+                <a href="#" id="sim-external-link" target="_blank" rel="noopener noreferrer" class="cmd-chip">
+                    [OPEN_FULL_TAB &nearr;]
+                </a>
+                <button type="button" id="sim-close-btn" class="cmd-chip cmd-danger">
+                    [✕ CLOSE // ESC]
+                </button>
+            </div>
+        </div>
+        <div class="sim-viewport-frame">
+            <div class="sim-loader" id="sim-loader">
+                <span>INITIALIZING WEBGL CONTEXT...</span>
+            </div>
+            <iframe id="sim-iframe"
+                    src="about:blank"
+                    title="Project Simulation"
+                    sandbox="allow-scripts allow-pointer-lock"
+                    referrerpolicy="no-referrer"
+                    allowfullscreen></iframe>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно архитектурного паспорта (Under the Hood) -->
+<div class="sim-modal-backdrop arch-modal-backdrop" id="arch-modal" role="dialog" aria-modal="true" aria-labelledby="arch-modal-title" aria-hidden="true">
+    <div class="sim-modal-window arch-modal-window">
+        <div class="module-bar sim-modal-bar">
+            <span class="mem-addr" id="arch-modal-title">0xARCH // UNDER_THE_HOOD_SPEC</span>
+            <div class="sim-modal-actions">
+                <button type="button" id="arch-launch-btn" class="btn-sim" hidden></button>
+                <a href="#" id="arch-repo-link" target="_blank" rel="noopener noreferrer" class="cmd-chip">
+                    [SOURCE &nearr;]
+                </a>
+                <button type="button" id="arch-close-btn" class="cmd-chip cmd-danger" data-i18n="arch.closeBtn">
+                    [✕ CLOSE // ESC]
+                </button>
+            </div>
+        </div>
+
+        <div class="arch-switcher-bar" role="tablist" aria-label="Project Architecture Passports">
+            <button type="button" class="arch-tab-btn" role="tab" data-arch-tab="ai_m_os" aria-selected="false">
+                0x0201 // AI_M_OS
+            </button>
+            <button type="button" class="arch-tab-btn" role="tab" data-arch-tab="mls" aria-selected="false">
+                0x0202 // MLS_DISTRO
+            </button>
+            <button type="button" class="arch-tab-btn" role="tab" data-arch-tab="my-web-rts" aria-selected="false">
+                0x0203 // MY-WEB-RTS
+            </button>
+        </div>
+
+        <div class="arch-modal-body" id="arch-modal-body"></div>
+    </div>
+</div>
+
+
+    </main>
+
+    
+    <script src="/js/aimos-desktop.js?v=NO479o0_XKJQ4wmbtUmEsQThyqxIU5el4S3Zxre-3jU" defer></script>
+    <script src="/js/site.js?v=3jqcnRUB7DlDxRXeWrX5OuWwFWfnL8z5c3qhZ6Y0FIk" defer></script>
+
+</body>
+</html>

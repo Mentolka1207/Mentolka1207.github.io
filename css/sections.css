@@ -1,0 +1,437 @@
+/* =========================================================
+   [0x0000] HERO DATASHEET
+   ========================================================= */
+.hero-grid {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 2rem;
+    align-items: center;
+}
+
+.avatar-cell {
+    text-align: center;
+}
+
+.reticle-frame {
+    position: relative;
+    padding: 8px;
+    background: rgba(var(--primary-rgb), 0.04);
+    border: 1px solid rgba(var(--primary-rgb), 0.22);
+    border-radius: var(--radius-lg);
+    display: inline-block;
+}
+
+.avatar-blueprint {
+    width: 148px;
+    height: 148px;
+    border-radius: var(--radius-md);
+    display: block;
+    object-fit: cover;
+    filter: contrast(1.05);
+}
+
+.corner-tick {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-color: var(--amber-signal);
+}
+
+.corner-tick.tl { top: -2px; left: -2px; border-top: 2px solid; border-left: 2px solid; }
+.corner-tick.tr { top: -2px; right: -2px; border-top: 2px solid; border-right: 2px solid; }
+.corner-tick.bl { bottom: -2px; left: -2px; border-bottom: 2px solid; border-left: 2px solid; }
+.corner-tick.br { bottom: -2px; right: -2px; border-bottom: 2px solid; border-right: 2px solid; }
+
+.unit-code {
+    margin-top: 0.6rem;
+    font-size: var(--fs-micro);
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+}
+
+.status-pill {
+    margin-bottom: 0.75rem;
+}
+
+.pulse-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cyan-signal);
+    box-shadow: 0 0 8px var(--cyan-signal);
+    animation: kernel-clock 1.6s infinite steps(2, jump-none);
+}
+
+.datasheet-title {
+    font-family: var(--font-display);
+    font-size: var(--fs-h1);
+    margin: 0 0 0.4rem 0;
+    letter-spacing: -0.03em;
+}
+
+.datasheet-tagline {
+    color: var(--text-muted);
+    font-size: var(--fs-body);
+    margin: 0 0 1.25rem 0;
+}
+
+.action-bus {
+    display: flex;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+}
+
+/* ---------------------------------------------------------
+   КНОПКИ: одна система
+   размер — .cyber-btn крупная (шапка), остальные компактные
+   роль   — основная: действие на сайте (SPEC, вкладки окон)
+            запуск:   BOOT / RUN (акцентный цвет темы)
+            вторичная: ссылки наружу, экспорт, закрыть
+   --------------------------------------------------------- */
+.cyber-btn,
+.btn-arch,
+.btn-sim,
+.source-link,
+.cmd-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    white-space: nowrap;
+    text-decoration: none;
+    border: 1px solid;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.cyber-btn {
+    padding: 0.6rem 1.2rem;
+    font-size: var(--fs-small);
+}
+
+.btn-arch,
+.btn-sim,
+.source-link,
+.cmd-chip {
+    padding: 0.2rem 0.6rem;
+    font-size: var(--fs-micro);
+}
+
+/* основная */
+.btn-cyan,
+.btn-arch,
+.cmd-chip {
+    color: var(--cyan-signal);
+    border-color: rgba(var(--primary-rgb), 0.45);
+    background: rgba(var(--primary-rgb), 0.1);
+}
+
+.btn-cyan:hover,
+.btn-arch:hover,
+.cmd-chip:hover {
+    color: var(--bg-deep);
+    border-color: var(--cyan-signal);
+    background: var(--cyan-signal);
+}
+
+/* запуск */
+.btn-launch,
+.btn-sim {
+    color: var(--amber-signal);
+    border-color: rgba(var(--secondary-rgb), 0.55);
+    background: rgba(var(--secondary-rgb), 0.12);
+}
+
+.btn-launch:hover,
+.btn-sim:hover {
+    color: var(--bg-deep);
+    border-color: var(--amber-signal);
+    background: var(--amber-signal);
+}
+
+/* вторичная */
+.btn-glass,
+.source-link,
+.cmd-chip.cmd-danger {
+    color: var(--text-main);
+    border-color: var(--line-strong);
+    background: transparent;
+}
+
+.btn-glass:hover,
+.source-link:hover,
+.cmd-chip.cmd-danger:hover {
+    color: var(--cyan-signal);
+    border-color: var(--cyan-signal);
+    background: rgba(var(--primary-rgb), 0.08);
+}
+
+/* =========================================================
+   [0x0100] SPEC GRID (О СЕБЕ)
+   ========================================================= */
+.blueprint-prose {
+    color: var(--text-muted);
+    font-size: var(--fs-body);
+    margin: 0;
+    line-height: 1.75;
+}
+
+/* =========================================================
+   SPOTLIGHT-ПОДСВЕТКА И БАЗА КАРТОЧЕК
+   ========================================================= */
+.project-glass-card,
+.matrix-cell,
+.io-port-card {
+    background: var(--glass-elevated);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-md);
+    position: relative;
+    overflow: hidden;
+}
+
+.project-glass-card::before,
+.matrix-cell::before,
+.io-port-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        420px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+        rgba(var(--primary-rgb), 0.14),
+        transparent 45%
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+.project-glass-card > *,
+.matrix-cell > *,
+.io-port-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================================================
+   [0x0200] ПРОЕКТЫ / КАРТОЧКИ МОДУЛЕЙ
+   ========================================================= */
+.modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+}
+
+.project-glass-card {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.project-glass-card:hover,
+.matrix-cell:hover {
+    border-color: var(--line-strong);
+}
+
+.card-featured {
+    border-top: 2px solid var(--amber-signal);
+}
+
+.card-top-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.6rem;
+    font-size: var(--fs-micro);
+}
+
+.card-hex {
+    color: var(--text-muted);
+}
+
+.card-main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+}
+
+.card-main-header h3 {
+    font-family: var(--font-display);
+    margin: 0;
+    font-size: var(--fs-h3);
+    color: var(--text-main);
+}
+
+.card-links-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.card-desc {
+    color: var(--text-muted);
+    font-size: var(--fs-body);
+    margin: 0.75rem 0 1.25rem;
+    flex-grow: 1;
+}
+
+.card-footer-bus {
+    border-top: 1px solid var(--line-soft);
+    padding-top: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: var(--fs-small);
+}
+
+.stack-bus {
+    display: flex;
+    gap: 0.4rem;
+    align-items: baseline;
+}
+
+.bus-label {
+    color: var(--text-muted);
+}
+
+.stack-bus code {
+    color: var(--text-main);
+    font-family: var(--font-mono);
+}
+
+.telemetry-mini {
+    display: flex;
+    gap: 0.85rem;
+    color: var(--text-muted);
+    font-size: var(--fs-micro);
+}
+
+/* =========================================================
+   [0x0300] МАТРИЦА ТЕХНОЛОГИЙ (IC CHIPS)
+   ========================================================= */
+.matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.25rem;
+}
+
+.matrix-cell {
+    padding: 1.2rem;
+}
+
+.cell-header {
+    margin-bottom: 1rem;
+}
+
+.cell-id {
+    font-size: var(--fs-micro);
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+}
+
+.cell-header h3 {
+    margin: 0.2rem 0 0 0;
+    font-size: var(--fs-h4);
+    font-family: var(--font-display);
+}
+
+.chip-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.ic-chip {
+    font-size: var(--fs-small);
+    padding: 0.25rem 0.65rem;
+    background: rgba(var(--primary-rgb), 0.07);
+    border: 1px solid rgba(var(--primary-rgb), 0.22);
+    color: var(--text-main);
+    border-radius: var(--radius-sm);
+    transition: all 0.15s ease;
+}
+
+.ic-chip:hover {
+    border-color: var(--cyan-signal);
+    color: var(--cyan-signal);
+    background: rgba(var(--primary-rgb), 0.12);
+}
+
+/* =========================================================
+   [0x0400] CONTRIBUTION SNAKE & [0x0600] I/O FOOTER
+   ========================================================= */
+.snake-glass-frame {
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(var(--primary-rgb), 0.18);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    overflow-x: auto;
+    text-align: center;
+}
+
+.snake-svg {
+    max-width: 100%;
+    height: auto;
+    filter: hue-rotate(40deg) saturate(1.2);
+}
+
+[data-theme="amber"] .snake-svg {
+    filter: sepia(1) hue-rotate(-12deg) saturate(2.4);
+}
+
+[data-theme="gnome"] .snake-svg {
+    filter: hue-rotate(130deg) saturate(1.2);
+}
+
+.io-ports-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.io-port-card {
+    padding: 0.9rem 1.1rem;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.io-port-card:hover {
+    border-color: var(--cyan-signal);
+}
+
+.port-protocol {
+    font-size: var(--fs-micro);
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+}
+
+.port-handle {
+    color: var(--cyan-signal);
+    font-size: var(--fs-h4);
+}
+
+.rom-quote {
+    border-top: 1px dashed var(--line-soft);
+    padding-top: 1rem;
+    font-size: var(--fs-body);
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.rom-label {
+    color: var(--text-muted);
+    font-size: var(--fs-micro);
+    letter-spacing: 0.06em;
+}

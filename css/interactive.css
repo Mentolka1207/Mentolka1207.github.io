@@ -1,0 +1,419 @@
+/* =========================================================
+   МОДАЛЬНОЕ ОКНО СИМУЛЯЦИИ (WEBGL VIEWPORT)
+   ========================================================= */
+body.sim-active,
+body.arch-active {
+    overflow: hidden;
+}
+
+body.sim-active .ambient-canvas,
+body.arch-active .ambient-canvas {
+    display: none;
+}
+
+.sim-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(var(--bg-deep-rgb), 0.92);
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+}
+
+.sim-modal-backdrop.open {
+    display: flex;
+}
+
+.sim-modal-window {
+    width: 100%;
+    max-width: 1120px;
+    height: 85vh;
+    background: var(--bg-deep);
+    border: 1px solid var(--cyan-signal);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    padding: 1.1rem;
+    position: relative;
+}
+
+.sim-modal-bar {
+    margin-bottom: 0.75rem;
+}
+
+.sim-modal-actions {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.sim-viewport-frame {
+    position: relative;
+    flex-grow: 1;
+    border: 1px solid rgba(var(--primary-rgb), 0.35);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: #000;
+}
+
+.sim-loader {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-deep);
+    color: var(--cyan-signal);
+    font-size: var(--fs-body);
+    letter-spacing: 0.08em;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.sim-loader.is-error {
+    pointer-events: auto;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    text-align: center;
+    color: #ff6b6b;
+}
+
+.sim-loader-error-note {
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+    letter-spacing: 0.03em;
+    max-width: 48ch;
+    line-height: 1.5;
+}
+
+.sim-viewport-frame iframe {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+/* =========================================================
+   АРХИТЕКТУРНЫЕ ПАСПОРТА ПРОЕКТОВ (UNDER THE HOOD)
+   ========================================================= */
+.arch-modal-window {
+    max-width: 980px;
+    height: auto;
+    max-height: 88vh;
+}
+
+.arch-switcher-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px dashed rgba(var(--primary-rgb), 0.22);
+}
+
+.arch-tab-btn {
+    background: rgba(var(--primary-rgb), 0.06);
+    border: 1px solid rgba(var(--primary-rgb), 0.22);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--fs-micro);
+    font-weight: 700;
+    padding: 0.3rem 0.7rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.arch-tab-btn:hover {
+    color: var(--text-main);
+    border-color: rgba(var(--primary-rgb), 0.5);
+}
+
+.arch-tab-btn.active {
+    background: rgba(var(--primary-rgb), 0.18);
+    color: var(--cyan-signal);
+    border-color: var(--cyan-signal);
+}
+
+.arch-modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 0.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+/* блоки окна не сжимаются — прокручивается само окно (иначе схема сплющивалась в одну строку) */
+.arch-modal-body > * {
+    flex-shrink: 0;
+}
+
+.arch-hero-banner {
+    background: var(--glass-elevated);
+    border: 1px solid rgba(var(--primary-rgb), 0.22);
+    border-left: 3px solid var(--cyan-signal);
+    border-radius: var(--radius-md);
+    padding: 0.95rem 1.15rem;
+}
+
+.arch-hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+}
+
+.arch-hero-badge {
+    font-size: var(--fs-micro);
+    color: var(--cyan-signal);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+.arch-hero-subtitle {
+    font-size: var(--fs-micro);
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+}
+
+.arch-hero-banner h3 {
+    font-family: var(--font-display);
+    margin: 0 0 0.45rem 0;
+    font-size: var(--fs-h2);
+    color: var(--text-main);
+}
+
+.arch-hero-banner p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--fs-body);
+    line-height: 1.65;
+}
+
+.arch-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.65rem;
+}
+
+.arch-metric-box {
+    background: rgba(var(--bg-deep-rgb), 0.55);
+    border: 1px solid rgba(var(--primary-rgb), 0.2);
+    border-radius: var(--radius-sm);
+    padding: 0.6rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.arch-metric-label {
+    font-size: var(--fs-micro);
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+}
+
+.arch-metric-val {
+    font-size: var(--fs-body);
+    font-weight: 700;
+    color: var(--cyan-signal);
+}
+
+.arch-section-label {
+    font-size: var(--fs-micro);
+    font-weight: 700;
+    color: var(--cyan-signal);
+    letter-spacing: 0.06em;
+    border-bottom: 1px dashed rgba(var(--primary-rgb), 0.2);
+    padding-bottom: 0.35rem;
+}
+
+.arch-pipeline {
+    display: flex;
+    align-items: stretch;
+    gap: 0.45rem;
+}
+
+.arch-layer-card {
+    flex: 1 1 0;
+    background: var(--glass-elevated);
+    border: 1px solid rgba(var(--primary-rgb), 0.24);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.arch-layer-ring {
+    font-size: var(--fs-micro);
+    color: var(--text-muted);
+    font-weight: 700;
+}
+
+.arch-layer-title {
+    font-family: var(--font-display);
+    font-size: var(--fs-body);
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.arch-layer-proto {
+    font-size: var(--fs-micro);
+    color: var(--text-muted);
+    line-height: 1.45;
+}
+
+.arch-layer-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: auto;
+    padding-top: 0.25rem;
+}
+
+.arch-mini-chip {
+    font-size: var(--fs-micro);
+    padding: 0.12rem 0.4rem;
+    border-radius: var(--radius-sm);
+    background: rgba(var(--primary-rgb), 0.1);
+    border: 1px solid rgba(var(--primary-rgb), 0.25);
+    color: var(--cyan-signal);
+}
+
+.arch-layer-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: var(--fs-h4);
+    flex-shrink: 0;
+}
+
+.arch-schematic-box {
+    margin: 0;
+    background: rgba(var(--bg-deep-rgb), 0.8);
+    border: 1px solid rgba(var(--primary-rgb), 0.25);
+    border-radius: var(--radius-md);
+    padding: 0.85rem 1rem;
+    font-family: var(--font-mono);
+    font-size: var(--fs-micro);
+    line-height: 1.45;
+    color: var(--text-main);
+    overflow-x: auto;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.55);
+}
+
+.arch-decisions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.arch-decision-card {
+    background: var(--glass-elevated);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-md);
+    padding: 0.8rem 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.arch-decision-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.arch-decision-id {
+    font-size: var(--fs-micro);
+    font-weight: 700;
+    color: var(--cyan-signal);
+    background: rgba(var(--primary-rgb), 0.12);
+    border: 1px solid rgba(var(--primary-rgb), 0.3);
+    padding: 0.1rem 0.38rem;
+    border-radius: var(--radius-sm);
+}
+
+.arch-decision-card h4 {
+    margin: 0;
+    font-size: var(--fs-body);
+    font-family: var(--font-display);
+    color: var(--text-main);
+}
+
+.arch-decision-card p {
+    margin: 0;
+    font-size: var(--fs-small);
+    color: var(--text-muted);
+    line-height: 1.55;
+}
+
+.arch-decision-primitives {
+    margin-top: 0.25rem;
+    font-size: var(--fs-micro);
+    color: var(--text-muted);
+}
+
+/* =========================================================
+   АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ ЭКРАНОВ
+   ========================================================= */
+@media (max-width: 768px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .datasheet-title {
+        font-size: 1.9rem;
+    }
+
+    .sys-topbar {
+        position: static;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .topbar-controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .sim-modal-backdrop {
+        padding: 0.5rem;
+    }
+
+    .sim-modal-window {
+        height: 92vh;
+        padding: 0.85rem;
+    }
+
+    .arch-modal-window {
+        height: auto;
+        max-height: 92vh;
+    }
+
+    .arch-metrics-grid,
+    .arch-decisions-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .arch-pipeline {
+        flex-direction: column;
+    }
+
+    .arch-layer-arrow {
+        transform: rotate(90deg);
+        padding: 0.15rem 0;
+    }
+}

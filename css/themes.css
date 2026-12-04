@@ -1,0 +1,254 @@
+/* =========================================================
+   ЦВЕТОВЫЕ ПРОФИЛИ (CYAN BLUEPRINT / AMBER PHOSPHOR / GNOME GLASS)
+   ========================================================= */
+:root,
+[data-theme="cyan"] {
+    --bg-deep: #060911;
+    --glass-surface: rgba(12, 18, 30, 0.58);
+    --glass-elevated: rgba(20, 29, 47, 0.65);
+    --primary-rgb: 0, 240, 255;
+    --secondary-rgb: 255, 176, 0;
+    --cyan-signal: #00f0ff;
+    --amber-signal: #ffb000;
+    --emerald-signal: #10b981;
+    --text-main: #e6f1ff;
+    --text-muted: #8b9bb4;
+    --orb-1-color: #00d2ff;
+    --orb-2-color: #ff9900;
+    --orb-3-color: #1d4ed8;
+    --glass-border: rgba(var(--primary-rgb), 0.18);
+    --glass-highlight: rgba(255, 255, 255, 0.08);
+    --grid-line-major: rgba(var(--primary-rgb), 0.07);
+    --grid-line-minor: rgba(var(--primary-rgb), 0.025);
+    --font-mono: 'JetBrains Mono', monospace;
+    --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    --bg-deep-rgb: 6, 9, 17;
+    --success-rgb: 16, 185, 129;
+
+    /* Общие токены (одинаковы для всех тем, цвета берутся из темы) */
+    --line-soft: rgba(var(--primary-rgb), 0.14);
+    --line-strong: rgba(var(--primary-rgb), 0.32);
+    --surface-subtle: rgba(var(--primary-rgb), 0.05);
+
+    --radius-sm: 4px;   /* кнопки, бейджи, чипы */
+    --radius-md: 8px;   /* карточки и вложенные панели */
+    --radius-lg: 10px;  /* модули и окна */
+
+    --fs-micro: 0.72rem; /* HUD-подписи, бейджи, мелкие кнопки */
+    --fs-small: 0.8rem;  /* интерфейс, меню, терминал */
+    --fs-body: 0.9rem;   /* основной текст */
+    --fs-h4: 1rem;
+    --fs-h3: 1.2rem;
+    --fs-h2: 1.5rem;
+    --fs-h1: 2.5rem;
+}
+
+/* Режим 2: Amber Phosphor (Монохромный янтарный осциллограф / ретро-терминал) */
+[data-theme="amber"] {
+    --bg-deep: #0b0702;
+    --glass-surface: rgba(24, 15, 6, 0.64);
+    --glass-elevated: rgba(38, 24, 10, 0.72);
+    --primary-rgb: 255, 176, 0;
+    --secondary-rgb: 255, 94, 0;
+    --cyan-signal: #ffb000;
+    --amber-signal: #ff5e00;
+    --emerald-signal: #ffd166;
+    --text-main: #fff3db;
+    --text-muted: #b89768;
+    --orb-1-color: #ff9900;
+    --orb-2-color: #ff3c00;
+    --orb-3-color: #b45309;
+    --bg-deep-rgb: 11, 7, 2;
+    --success-rgb: 255, 209, 102;
+    --glass-border: rgba(var(--primary-rgb), 0.22);
+    --grid-line-major: rgba(var(--primary-rgb), 0.08);
+    --grid-line-minor: rgba(var(--primary-rgb), 0.03);
+}
+
+/* Режим 3: GNOME Glass (AI_M_OS / GNOME 50 Deep Glassmorphism) */
+[data-theme="gnome"] {
+    --bg-deep: #090614;
+    --glass-surface: rgba(22, 17, 42, 0.52);
+    --glass-elevated: rgba(34, 26, 64, 0.62);
+    --primary-rgb: 192, 132, 252;
+    --secondary-rgb: 56, 189, 248;
+    --cyan-signal: #c084fc;
+    --amber-signal: #38bdf8;
+    --emerald-signal: #34d399;
+    --text-main: #f5f3ff;
+    --text-muted: #a39ac9;
+    --orb-1-color: #9333ea;
+    --orb-2-color: #0284c7;
+    --orb-3-color: #db2777;
+    --bg-deep-rgb: 9, 6, 20;
+    --success-rgb: 52, 211, 153;
+    --glass-border: rgba(var(--primary-rgb), 0.22);
+    --grid-line-major: rgba(var(--primary-rgb), 0.06);
+    --grid-line-minor: rgba(var(--primary-rgb), 0.02);
+}
+
+/* =========================================================
+   БАЗОВЫЕ СБРОСЫ, СКРОЛЛБАР И ПЛАВНЫЕ ПЕРЕХОДЫ
+   ========================================================= */
+* {
+    box-sizing: border-box;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(var(--primary-rgb), 0.45) var(--bg-deep);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+::selection {
+    background: rgba(var(--primary-rgb), 0.28);
+    color: var(--text-main);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-deep);
+    border-left: 1px solid rgba(var(--primary-rgb), 0.12);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(var(--primary-rgb), 0.35);
+    border: 1px solid rgba(var(--primary-rgb), 0.55);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--cyan-signal);
+    box-shadow: 0 0 10px var(--cyan-signal);
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-deep);
+    color: var(--text-main);
+    font-family: var(--font-mono);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+body,
+.glass-panel,
+.glass-module,
+.project-glass-card,
+.matrix-cell,
+.io-port-card,
+.ic-chip,
+.glow-orb {
+    transition:
+        background-color 0.35s ease,
+        border-color 0.25s ease,
+        color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.2s ease;
+}
+
+/* =========================================================
+   АНИМАЦИИ ИНДИКАТОРОВ И ЭФФЕКТ ЭЛТ-РАЗВЕРТКИ (AMBER CRT)
+   ========================================================= */
+@keyframes led-heartbeat {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 10px var(--emerald-signal), 0 0 20px var(--emerald-signal);
+    }
+    50% {
+        opacity: 0.45;
+        transform: scale(0.88);
+        box-shadow: 0 0 4px var(--emerald-signal);
+    }
+}
+
+@keyframes kernel-clock {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 10px var(--cyan-signal), 0 0 18px var(--cyan-signal);
+    }
+    40% {
+        opacity: 0.3;
+        box-shadow: 0 0 2px var(--cyan-signal);
+    }
+    60% {
+        opacity: 0.9;
+        box-shadow: 0 0 8px var(--cyan-signal);
+    }
+}
+
+[data-theme="amber"] body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 150;
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0px,
+            transparent 2px,
+            rgba(0, 0, 0, 0.28) 3px,
+            rgba(0, 0, 0, 0.28) 4px
+        ),
+        radial-gradient(
+            circle at center,
+            transparent 60%,
+            rgba(5, 3, 0, 0.55) 100%
+        );
+}
+
+[data-theme="amber"] body.sim-active::before,
+[data-theme="amber"] body.arch-active::before,
+[data-theme="amber"] body.aimos-active::before {
+    display: none;
+}
+
+[data-theme="amber"] .datasheet-title,
+[data-theme="amber"] .section-heading,
+[data-theme="amber"] .mem-addr,
+[data-theme="amber"] .port-handle {
+    text-shadow:
+        0 0 6px rgba(var(--primary-rgb), 0.55),
+        0 0 16px rgba(var(--primary-rgb), 0.22);
+}
+
+/* =========================================================
+   ЕДИНЫЕ СТИЛИ ФОКУСА С КЛАВИАТУРЫ (:focus-visible)
+   ========================================================= */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+.cyber-btn:focus-visible,
+.cmd-chip:focus-visible,
+.theme-dip:focus-visible,
+.btn-sim:focus-visible,
+.btn-arch:focus-visible,
+.arch-tab-btn:focus-visible,
+.io-port-card:focus-visible {
+    outline: 2px solid var(--cyan-signal);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.25);
+}
+
+/* =========================================================
+   УМЕНЬШЕННАЯ АНИМАЦИЯ (prefers-reduced-motion)
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

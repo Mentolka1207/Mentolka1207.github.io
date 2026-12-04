@@ -1,0 +1,397 @@
+/* =========================================================
+   ФОНОВЫЙ ХОЛСТ: BLUEPRINT СЕТКА + СФЕРЫ GLASSMORPHISM
+   ========================================================= */
+.ambient-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.blueprint-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, var(--grid-line-major) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line-major) 1px, transparent 1px),
+        linear-gradient(to right, var(--grid-line-minor) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line-minor) 1px, transparent 1px);
+    background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+}
+
+.glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.35;
+}
+
+.orb-1 {
+    width: 480px;
+    height: 480px;
+    background: var(--orb-1-color);
+    top: -100px;
+    left: -120px;
+}
+
+.orb-2 {
+    width: 420px;
+    height: 420px;
+    background: var(--orb-2-color);
+    top: 42%;
+    right: -140px;
+    opacity: 0.25;
+}
+
+.orb-3 {
+    width: 550px;
+    height: 550px;
+    background: var(--orb-3-color);
+    bottom: -180px;
+    left: 20%;
+    opacity: 0.3;
+}
+
+/* =========================================================
+   КОНТЕЙНЕР И СТЕКЛЯННЫЕ МОДУЛИ (GLASS DATASHEET)
+   ========================================================= */
+.datasheet-wrapper {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.glass-panel,
+.glass-module {
+    background: var(--glass-surface);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 var(--glass-highlight);
+    border-radius: var(--radius-lg);
+    position: relative;
+}
+
+.glass-module {
+    padding: 1.75rem;
+}
+
+.glass-module::before,
+.glass-module::after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    pointer-events: none;
+}
+
+.glass-module::before {
+    top: -1px;
+    left: -1px;
+    border-top: 2px solid var(--cyan-signal);
+    border-left: 2px solid var(--cyan-signal);
+}
+
+.glass-module::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 2px solid var(--amber-signal);
+    border-right: 2px solid var(--amber-signal);
+}
+
+.module-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-bottom: 0.85rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px dashed rgba(var(--primary-rgb), 0.22);
+    font-size: var(--fs-small);
+    letter-spacing: 0.06em;
+}
+
+.mem-addr {
+    color: var(--cyan-signal);
+    font-weight: 700;
+}
+
+/* ---------------------------------------------------------
+   БЕЙДЖИ: одна форма, цвет задаёт роль
+   нейтральный — служебные подписи (.module-flag)
+   основной    — тип / состояние (.std-badge, .status-pill)
+   акцентный   — избранное (.irq-badge)
+   «живой»     — онлайн-источник данных (.flag-live)
+   --------------------------------------------------------- */
+.module-flag,
+.status-pill,
+.irq-badge,
+.std-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: var(--fs-micro);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: 1.5;
+    padding: 0.15rem 0.55rem;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    background: var(--surface-subtle);
+}
+
+.status-pill,
+.std-badge {
+    color: var(--cyan-signal);
+    border-color: rgba(var(--primary-rgb), 0.3);
+    background: rgba(var(--primary-rgb), 0.08);
+}
+
+.irq-badge {
+    color: var(--amber-signal);
+    border-color: rgba(var(--secondary-rgb), 0.35);
+    background: rgba(var(--secondary-rgb), 0.1);
+}
+
+.module-flag.flag-live {
+    color: var(--emerald-signal);
+    border-color: rgba(var(--success-rgb), 0.35);
+    background: rgba(var(--success-rgb), 0.08);
+}
+
+.section-heading {
+    font-family: var(--font-display);
+    font-size: var(--fs-h2);
+    margin: 0 0 1.25rem 0;
+    letter-spacing: -0.02em;
+}
+
+/* =========================================================
+   ВЕРХНЯЯ СИСТЕМНАЯ ШИНА И ПЕРЕКЛЮЧАТЕЛЬ ТЕМ (TOPBAR HUD)
+   ========================================================= */
+.sys-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0.75rem 1.25rem;
+    font-size: var(--fs-small);
+    position: sticky;
+    top: 0.75rem;
+    z-index: 50;
+}
+
+.sys-id {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.led-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--emerald-signal);
+    box-shadow: 0 0 10px var(--emerald-signal);
+    animation: led-heartbeat 2.4s infinite ease-in-out;
+}
+
+.sys-divider {
+    color: var(--text-muted);
+}
+
+.sys-arch {
+    color: var(--text-muted);
+}
+
+.topbar-controls {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.sys-nav-links {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.sys-nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.sys-nav-links a:hover {
+    color: var(--cyan-signal);
+}
+
+.theme-switch-bus {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(var(--primary-rgb), 0.25);
+    padding: 0.2rem 0.45rem;
+    border-radius: var(--radius-md);
+}
+
+.bus-prefix {
+    font-size: var(--fs-micro);
+    color: var(--text-muted);
+    margin-right: 0.25rem;
+    letter-spacing: 0.04em;
+}
+
+.theme-dip {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--fs-micro);
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.theme-dip:hover {
+    color: var(--text-main);
+    border-color: rgba(var(--primary-rgb), 0.3);
+}
+
+.theme-dip.active {
+    background: rgba(var(--primary-rgb), 0.18);
+    color: var(--cyan-signal);
+    border-color: var(--cyan-signal);
+}
+
+/* =========================================================
+   ПЕЧАТНАЯ ВЕРСИЯ / EXPORT DATASHEET PDF
+   ========================================================= */
+@media print {
+    @page {
+        margin: 14mm;
+    }
+
+    html,
+    body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 11pt;
+        line-height: 1.45;
+    }
+
+    body::before,
+    .ambient-canvas,
+    .sys-topbar,
+    .action-bus,
+    #telemetry,
+    .btn-sim,
+    .btn-arch,
+    .sim-modal-backdrop,
+    .arch-modal-backdrop,
+    .aimos-root {
+        display: none !important;
+    }
+
+    .datasheet-wrapper {
+        max-width: 100% !important;
+        padding: 0 !important;
+        gap: 0.9rem !important;
+    }
+
+    .glass-panel,
+    .glass-module,
+    .project-glass-card,
+    .matrix-cell,
+    .io-port-card {
+        background: #ffffff !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #0f172a !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .glass-module {
+        padding: 0.9rem 1rem !important;
+    }
+
+    .glass-module::before,
+    .glass-module::after,
+    .corner-tick,
+    .project-glass-card::before,
+    .matrix-cell::before,
+    .io-port-card::before {
+        display: none !important;
+    }
+
+    .mem-addr,
+    .module-flag,
+    .datasheet-tagline,
+    .blueprint-prose,
+    .card-desc,
+    .text-muted,
+    .cell-id,
+    .port-protocol,
+    .port-handle,
+    .source-link,
+    .rom-quote,
+    .rom-label,
+    .unit-code,
+    .telemetry-mini,
+    .bus-label,
+    .stack-bus code,
+    .ic-chip,
+    .irq-badge,
+    .std-badge {
+        color: #1e293b !important;
+        text-shadow: none !important;
+        border-color: #cbd5e1 !important;
+        background: #f8fafc !important;
+    }
+
+    .hero-grid {
+        grid-template-columns: 120px 1fr !important;
+        gap: 1rem !important;
+    }
+
+    .avatar-blueprint {
+        width: 100px !important;
+        height: 100px !important;
+        filter: none !important;
+    }
+
+    .modules-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 0.75rem !important;
+    }
+
+    .matrix-grid,
+    .io-ports-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 0.75rem !important;
+    }
+
+    .source-link::after,
+    .io-port-card::after {
+        content: " (" attr(href) ")";
+        font-size: 0.72em;
+        color: #475569;
+        word-break: break-all;
+    }
+}
